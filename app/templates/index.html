@@ -1,0 +1,56 @@
+{% extends "_base.html" %}
+{% block title %}Upload — Flooring Takeoff{% endblock %}
+{% block content %}
+<section class="panel p-8 mb-8">
+  <h1 class="text-2xl font-semibold mb-2">Run a flooring takeoff</h1>
+  <p class="text-sm text-slate-600 mb-6">
+    Upload the construction PDFs from
+    <code class="text-xs px-1.5 py-0.5 rounded bg-slate-100">01_INPUT_PROJECT_FILES_UPLOAD_THESE/</code>.
+    The system reads the drawings using Claude vision, identifies flooring regions, calibrates the
+    drawing scale from on-sheet dimensions, and produces a marked-up drawing plus a measurement
+    spreadsheet.
+  </p>
+
+  <form action="/run" method="post" enctype="multipart/form-data" class="space-y-5">
+    <div>
+      <label class="block text-sm font-medium mb-1">Project name</label>
+      <input
+        type="text" name="project_name"
+        value="TAKEOFF-52 Lovesac Corner Shoppes at Stadium"
+        class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Project / drawing PDFs <span class="text-rose-600">*</span></label>
+      <input
+        type="file" name="project_files" accept="application/pdf" multiple required
+        class="block w-full text-sm file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-slate-900 file:text-white file:font-medium hover:file:bg-slate-700" />
+      <p class="text-xs text-slate-500 mt-1">Upload as many PDFs as you have. The cover letter and the architectural set are both supported.</p>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Gold/human takeoff XLSX <span class="text-slate-400 text-xs font-normal">(optional — used only after prediction for scoring)</span></label>
+      <input
+        type="file" name="gold_xlsx" accept=".xlsx"
+        class="block w-full text-sm file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-slate-200 file:text-slate-800 file:font-medium hover:file:bg-slate-300" />
+      <p class="text-xs text-slate-500 mt-1">If provided, a score report comparing the prediction to the gold values will be generated.</p>
+    </div>
+
+    <div class="pt-3">
+      <button class="bg-rose-600 hover:bg-rose-700 text-white font-medium px-5 py-2.5 rounded-md text-sm">
+        Run flooring takeoff →
+      </button>
+    </div>
+  </form>
+</section>
+
+<section class="panel p-6">
+  <h2 class="text-base font-semibold mb-3">What this produces</h2>
+  <ul class="text-sm text-slate-600 space-y-1.5 list-disc pl-5">
+    <li><strong>Marked drawing</strong> — every measured region overlaid with item-id badges and finish-code labels.</li>
+    <li><strong>Spreadsheet (XLSX + CSV)</strong> — itemized measurements with formulas, source pages, and confidence.</li>
+    <li><strong>prediction.json</strong> — machine-readable line items + region polygons.</li>
+    <li><strong>Score report</strong> (if gold XLSX uploaded) — matched/missed/extra items and overall accuracy vs target.</li>
+  </ul>
+</section>
+{% endblock %}

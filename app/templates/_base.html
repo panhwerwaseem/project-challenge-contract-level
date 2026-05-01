@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{% block title %}Flooring Takeoff{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .ink { color: #111827; }
+  .panel { background: white; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .pill { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .55rem; font-size: .75rem; border-radius: 9999px; font-weight: 600; }
+  .pill-tile     { background: #FEE2E2; color: #991B1B; }
+  .pill-vinyl    { background: #DBEAFE; color: #1E40AF; }
+  .pill-wood     { background: #FEF3C7; color: #92400E; }
+  .pill-base     { background: #FED7AA; color: #9A3412; }
+  .pill-transition { background: #F3E8FF; color: #6B21A8; }
+  .pill-default  { background: #F3F4F6; color: #374151; }
+</style>
+</head>
+<body class="bg-slate-50 ink">
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-lg font-semibold tracking-tight">
+      <span class="text-rose-600">Flooring</span> Takeoff
+      <span class="text-xs ml-2 px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium">TAKEOFF-52</span>
+    </a>
+    <span class="text-xs text-slate-500">Lovesac · Corner Shoppes at Stadium</span>
+  </div>
+</header>
+<main class="max-w-6xl mx-auto px-6 py-8">
+  {% block content %}{% endblock %}
+</main>
+<footer class="max-w-6xl mx-auto px-6 py-6 text-xs text-slate-400">
+  Built for the 24-hour paid flooring challenge. Powered by Claude vision.
+</footer>
+</body>
+</html>

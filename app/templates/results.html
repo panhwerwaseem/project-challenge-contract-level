@@ -1,0 +1,94 @@
+{% extends "_base.html" %}
+{% block title %}Results — {{ job_id }}{% endblock %}
+{% block content %}
+
+{% if summary %}
+<section class="panel p-6 mb-6">
+  <div class="flex items-baseline justify-between mb-3">
+    <h2 class="text-lg font-semibold">Accuracy vs gold takeoff</h2>
+    <span class="pill {% if summary.passes_75 %}pill-vinyl{% else %}pill-tile{% endif %}">
+      {% if summary.passes_75 %}PASSED · 75% target{% else %}BELOW 75% target{% endif %}
+    </span>
+  </div>
+  <div class="grid grid-cols-4 gap-4">
+    <div><div class="text-3xl font-bold">{{ summary.overall_combined }}%</div><div class="text-xs text-slate-500">overall (SF/LF combined)</div></div>
+    <div><div class="text-2xl font-semibold">{{ summary.sf_weighted }}%</div><div class="text-xs text-slate-500">SF weighted</div></div>
+    <div><div class="text-2xl font-semibold">{{ summary.lf_weighted }}%</div><div class="text-xs text-slate-500">LF weighted</div></div>
+    <div class="text-sm text-slate-600">
+      <div>matched: <strong>{{ summary.n_matched }}</strong></div>
+      <div>missed: <strong>{{ summary.n_missed }}</strong></div>
+      <div>extra: <strong>{{ summary.n_extra }}</strong></div>
+    </div>
+  </div>
+  <div class="mt-4">
+    <a href="/jobs/{{ job_id }}/file/score_report.md" class="text-sm text-rose-700 hover:underline">→ download full score report</a>
+  </div>
+</section>
+{% endif %}
+
+<section class="panel p-6 mb-6">
+  <div class="flex items-baseline justify-between mb-3">
+    <h2 class="text-lg font-semibold">Measured line items</h2>
+    <div class="text-sm space-x-3">
+      <a href="/jobs/{{ job_id }}/file/flooring_takeoff.xlsx" class="text-slate-700 hover:underline">XLSX</a>
+      <a href="/jobs/{{ job_id }}/file/flooring_takeoff.csv" class="text-slate-700 hover:underline">CSV</a>
+      <a href="/jobs/{{ job_id }}/file/prediction.json" class="text-slate-700 hover:underline">prediction.json</a>
+    </div>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="text-xs uppercase text-slate-500 border-b">
+        <tr>
+          <th class="text-left py-2 pr-3">#</th>
+          <th class="text-left py-2 pr-3">Code</th>
+          <th class="text-left py-2 pr-3">Description</th>
+          <th class="text-left py-2 pr-3">Type</th>
+          <th class="text-right py-2 pr-3">Qty</th>
+          <th class="text-left py-2 pr-3">Unit</th>
+          <th class="text-left py-2 pr-3">Pages</th>
+          <th class="text-right py-2">Conf.</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in payload.line_items %}
+        <tr class="border-b border-slate-100 hover:bg-slate-50">
+          <td class="py-2 pr-3 font-mono">{{ it.item_id }}</td>
+          <td class="py-2 pr-3 font-mono">{{ it.finish_code }}</td>
+          <td class="py-2 pr-3">{{ it.description[:140] }}</td>
+          <td class="py-2 pr-3">
+            <span class="pill pill-{{ it.category if it.category in ['tile','vinyl','wood','base','transition'] else 'default' }}">
+              {{ it.category }}
+            </span>
+          </td>
+          <td class="py-2 pr-3 text-right font-mono">{{ '%.2f'|format(it.quantity) }}</td>
+          <td class="py-2 pr-3">{{ it.unit }}</td>
+          <td class="py-2 pr-3 text-xs text-slate-500">{{ it.source_pages|join(', ') }}</td>
+          <td class="py-2 text-right text-xs">{{ '%.2f'|format(it.confidence) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% if marked_pngs %}
+<section class="panel p-6 mb-6">
+  <div class="flex items-baseline justify-between mb-3">
+    <h2 class="text-lg font-semibold">Marked drawing</h2>
+    <a href="/jobs/{{ job_id }}/file/markup/marked_drawing.pdf" class="text-sm text-slate-700 hover:underline">→ download multi-page PDF</a>
+  </div>
+  <div class="grid gap-6">
+    {% for img in marked_pngs %}
+    <figure class="border border-slate-200 rounded-lg overflow-hidden">
+      <img src="/jobs/{{ job_id }}/file/markup/{{ img }}" alt="{{ img }}" class="w-full h-auto" />
+      <figcaption class="text-xs text-slate-500 px-3 py-2 bg-slate-50 border-t">{{ img }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="text-sm text-slate-500">
+  <a href="/" class="hover:underline">← run another</a>
+</section>
+{% endblock %}

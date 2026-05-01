@@ -1,0 +1,40 @@
+# Secrets
+.env
+.env.local
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.eggs/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build / OS
+.DS_Store
+*.log
+dist/
+build/
+
+# Generated artifacts (keep folder, ignore contents)
+uploads/*
+!uploads/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Challenge input/gold files — provided separately to the reviewer, not
+# distributed via the source repo.
+Assessment 2.0 Paid Flooring Challenge - TAKEOFF-52 Lovesac/
+/tmp/
+
+# IDE
+.vscode/
+.idea/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
